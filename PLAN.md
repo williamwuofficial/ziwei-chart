@@ -341,3 +341,7 @@ Each phase is shippable on its own.
   - **Pages:** static HTML carries `data-zh` attributes. The Methods page has a full Chinese body in a `<template>`. The Learn glossary stays bilingual (中英對照) on purpose.
   - **Tests:** `tests/i18n.test.ts` checks that every fixed string has a Chinese version and that a 120-chart sweep (readings, periods, years, 八字, compatibility) leaves no English. A 1,500-chart run was clean too. The t2s map now also scans index.html and the dictionary.
   - **Wording:** the Chinese is a modern rendering of the same softened readings; the quoted 全書 lines stay as the source underneath.
+- **Career and industry fit, 2026-12-28** (`src/analysis/career.ts`): user request. Eleven fields at the end of the overview, each a bar against an average chart, with the stars behind it; weak fields fold away.
+  - **Sources:** the star → field table paraphrases the career entries in the modern 紫微斗數星性母本 (破軍 has none there, so its fields come from its pair entries and the 全書's 武職). 全書 lines add to it: 九官祿, 機月同梁作吏人, 武曲太陰多居財賦之任, 論人有無商賈之命, 論人命有無藝術者.
+  - **Scoring (the app's own):** 官祿 ×3, 命 ×2, 財帛 ×1, then compared with each field's mean and spread over 1,000 charts (`FIELD_NORM`; a test checks they stay close). Raw scores favoured fields many stars mention, such as public service. Changing the table or weights means re-measuring `FIELD_NORM`.
+  - **Disagreement shown:** for 巨門 in 官祿 the modern entry favours scholarship and the 全書 says 文人不耐久.

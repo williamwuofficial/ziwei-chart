@@ -3,7 +3,8 @@ import type { YearReading } from '../analysis/years';
 import type { Analysis, Finding, PalaceCard, PatternFinding } from '../analysis/evaluate';
 import type { PatternStatus, Source } from '../analysis/rules/types';
 import type { Script } from '../engine/chart';
-import { isZh, tr } from '../i18n/lang';
+import { isZh, join, tr } from '../i18n/lang';
+import { fieldName, type CareerReading, type FitLevel } from '../analysis/career';
 import { rich, tip, toScript, ui } from './zhText';
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -357,6 +358,53 @@ function decadesSection(o: DecadeOptions, script: Script, onShow: (palaces: numb
   return sec;
 }
 
+const FIT_LABEL: Record<FitLevel, { en: string; zh: string; cls: string }> = {
+  strong: { en: 'Stands out', zh: '突出', cls: 'good' },
+  some: { en: 'Average', zh: '一般', cls: 'neutral' },
+  little: { en: 'Little sign', zh: '較少', cls: 'neutral' },
+};
+
+/** Career and industry fit: every field as a bar against an average chart, best first. */
+function careerBlock(c: CareerReading, script: Script): HTMLElement {
+  const box = h('div', 'career');
+  box.append(h('h4', undefined, ui('Career and industry fit', '事業與行業傾向')));
+  const f = finding(c.finding, script);
+  const list = h('ul', 'fit-list');
+  // The weak fields fold away: what matters at a glance is what the chart does point to.
+  const rest = h('details', 'fit-rest');
+  const restList = h('ul', 'fit-list');
+  for (const x of c.fits) {
+    const li = h('li', `fit ${x.level}`);
+    const track = h('span', 'track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = h('span', 'fill');
+    // An average chart sits at the middle mark; about three spreads above it fills the bar.
+    fill.style.width = `${x.score ? Math.max(4, Math.min(100, 50 + x.rel * 16)) : 0}%`;
+    track.append(fill);
+    const l = FIT_LABEL[x.level];
+    const why = h('span', 'fit-why');
+    why.append(rich(x.reasons.length ? join(x.reasons) : ui('No star points here', '沒有星曜指向此處'), script));
+    li.append(h('span', 'fit-name', toScript(fieldName(x.field), script)), track, h('span', `chip ${l.cls}`, ui(l.en, l.zh)), why);
+    (x.level === 'little' ? restList : list).append(li);
+  }
+  rest.append(h('summary', undefined, ui(`Fields with little sign (${restList.childElementCount})`, `訊號較少的領域（${restList.childElementCount}）`)), restList);
+  const hint = h('p', 'hint');
+  hint.append(
+    rich(
+      ui(
+        'Read from the main stars of the Career (官祿), Life and Wealth palaces, plus the 全書’s own lines on office, trade and the arts. The mark on each bar is an average chart. It’s tradition, not an aptitude test: don’t pick or drop a career because of it.',
+        '依官祿宮、命宮和財帛宮的主星，加上全書論官職、經商和藝術的文字來判斷。橫條上的刻度代表一般命盤。這是傳統說法，不是性向測驗：請不要因此選擇或放棄某個職業。',
+      ),
+      script,
+    ),
+  );
+  const whyBox = f.querySelector('details.why');
+  f.insertBefore(list, whyBox);
+  if (restList.childElementCount) f.insertBefore(rest, whyBox);
+  box.append(hint, f);
+  return box;
+}
+
 export function renderAnalysis(
   root: HTMLElement,
   a: Analysis,
@@ -379,6 +427,7 @@ export function renderAnalysis(
   overview.dataset.panel = 'overview';
   overview.append(h('h3', undefined, ui('Life palace overview', '命宮總論')), intro);
   for (const f of a.overview) overview.append(finding(f, script));
+  overview.append(careerBlock(a.career, script));
 
   const good = a.patterns.filter((p) => p.rule.kind === 'auspicious');
   const bad = a.patterns.filter((p) => p.rule.kind === 'adverse');

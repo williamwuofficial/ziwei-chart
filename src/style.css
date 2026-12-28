@@ -426,3 +426,22 @@ details.pattern-group > summary.group { font-size: 0.95rem; color: var(--muted);
 .glance-label { font-weight: 600; font-size: 0.85rem; color: var(--muted); padding-top: 1px; }
 @media (max-width: 520px) { .glance-line { grid-template-columns: 1fr; gap: 0; } }
 .year-row.now { scroll-margin-top: 64px; }
+
+/* Career and industry fit (overview) */
+.career { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px; }
+.career h4 { margin: 0 0 6px; }
+.career > .hint { margin-bottom: 12px; }
+.fit-rest > summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); margin: 6px 0; }
+.fit-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
+.fit { display: grid; grid-template-columns: 15em minmax(80px, 1fr) 6em; align-items: center; gap: 2px 12px; font-size: 0.9rem; }
+.fit .track { position: relative; height: 10px; background: rgba(127, 127, 127, 0.15); border-radius: 5px; overflow: hidden; }
+.fit .track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--muted); }
+.fit .fill { display: block; height: 100%; background: var(--accent); opacity: 0.45; }
+.fit.strong .fill { opacity: 1; }
+.fit.strong .fit-name { font-weight: 600; }
+.fit .chip { justify-self: start; }
+.fit-why { grid-column: 1 / -1; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 640px) {
+  .fit { grid-template-columns: 1fr auto; }
+  .fit .track { grid-column: 1 / -1; grid-row: 2; }
+}

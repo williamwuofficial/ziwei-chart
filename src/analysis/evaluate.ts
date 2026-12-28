@@ -8,6 +8,7 @@ import {
 import type { PatternRule, PatternStatus, Source } from './rules/types';
 import { mingClassics, palaceClassics } from './juan2Read';
 import { palaceAdvice } from './advice';
+import { CAREER_BASIS, readCareer, type CareerReading } from './career';
 import { isZh, L, join, tr } from '../i18n/lang';
 import { evidenceZh } from '../i18n/evidence';
 import { altElementNote, BRANCH_ANIMAL, COLOUR_BASIS, ELEMENT_COLOUR, ELEMENT_EN, JU_ELEMENT, STAR_ELEMENT } from './rules/elements';
@@ -39,6 +40,7 @@ export interface PalaceCard {
 
 export interface Analysis {
   overview: Finding[];
+  career: CareerReading;
   patterns: PatternFinding[];
   palaces: PalaceCard[];
 }
@@ -154,7 +156,6 @@ const CAREER_MUT_ZH: Partial<Record<Mut, string>> = {
   權: '在官祿宮，適合有權責的工作：公職、管理或負責決策的職位。',
   祿: '在官祿宮，適合經手錢財或收入穩定的工作，例如金融、貿易或自己經營生意。',
 };
-const CAREER_BASIS: Source = { basis: '倪海廈 天紀 lectures (as noted by students, finalhopes.com): 化科 in 官祿 suits teaching, 化權 public office, 化祿 roles that handle money; consistent with the 全書 natures of 科 (主掌文墨) and 權 (掌判生殺)' };
 
 function mutFindings(x: Ctx, i: number, idPrefix: string): Finding[] {
   const domain = PALACE_DOMAIN[x.p(i).name].domain;
@@ -403,5 +404,5 @@ export function analyse(c: ChartM): Analysis {
   // Life palace first, then the traditional counter-clockwise order.
   palaces.sort((a, b) => ((x.ming - a.index + 12) % 12) - ((x.ming - b.index + 12) % 12));
 
-  return { overview, patterns: evaluatePatterns(x), palaces };
+  return { overview, career: readCareer(x), patterns: evaluatePatterns(x), palaces };
 }

@@ -113,5 +113,11 @@ const zh: Record<string, string> = {
   "kunde.org.tw 紫微案例故事 「淑真的廉貞故事」: for a 廉貞 Life palace with 七殺 in the Spouse palace, the author suggests a partner whose Life palace holds a gentler main star (天府, 天同, 天梁 or 天相)": "kunde.org.tw 紫微案例故事「淑真的廉貞故事」：命宮廉貞、夫妻宮七殺的人，作者建議找命宮主星較溫和的伴侶（天府、天同、天梁或天相）",
   "八字 branch relations (三命通會 卷二)": "八字地支關係（三命通會卷二）",
   "六沖: a year whose branch is opposite the birth-year branch clashes with it (沖太歲). The 全書 names such clashes for several branches and reads them together with the year’s stars": "六沖：流年地支與生年地支相對，即相沖（沖太歲）。全書對幾個地支點出這種沖，並與當年的星曜一併論斷",
+  "紫微斗數星性母本 (modern compilation), career entry for each main star, paraphrased. The classics name only broad kinds of work (civil, martial, trade, crafts), so the modern industries are later teachers’ readings. How much each palace counts, and the comparison with an average chart, are this app’s own choice": "紫微斗數星性母本（現代彙編）中每顆主星的事業條目，以轉述方式呈現。古書只分出大類（文、武、商、藝），所以現代行業是後來老師的讀法。各宮的權重，以及與一般命盤的比較，則是本工具自己的選擇",
+  "全書 卷三: 武曲 or 太陰 in the Wealth palace points to posts handling money": "全書卷三：武曲或太陰在財帛宮，多任掌管錢財的職務",
+  "全書 卷一, essay 論人有無商賈之命 (printed after the 女命骨髓賦): 武曲 in the Travel palace does well in the market": "全書卷一「論人有無商賈之命」（列於女命骨髓賦之後）：武曲在遷移宮，利於市場經商",
+  "全書 卷一, essay 論人命有無藝術者 (printed after the 女命骨髓賦): 貪狼 or 武曲 in the Life palace with 化忌 or malefics makes a fine craftsman or artist": "全書卷一「論人命有無藝術者」（列於女命骨髓賦之後）：貪狼或武曲坐命，遇化忌或煞星，是精於手藝或藝術的人",
+  "全書 卷一, essay 論人命有無藝術者 (printed after the 女命骨髓賦): 武曲 with 破軍 at 巳 or 亥, or 廉貞 with 破軍 at 卯 or 酉, gives rare skill": "全書卷一「論人命有無藝術者」（列於女命骨髓賦之後）：武曲、破軍在巳或亥，或廉貞、破軍在卯或酉，手藝出眾",
+  "全書 卷一: 天機, 太陰, 天同 and 天梁 meeting around the Life palace make an administrator": "全書卷一：天機、太陰、天同、天梁會於命宮四周，適合行政文職",
 };
 export default zh;
