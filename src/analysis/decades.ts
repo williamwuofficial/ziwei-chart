@@ -13,6 +13,7 @@ import { decadeAdvice } from './advice';
 import { L, tr } from '../i18n/lang';
 import { MAJOR_NATURE, MUT_TEXT, PALACE_DOMAIN, palaceTitle } from './rules/stars';
 import { starMutSource, starMutText } from './rules/starMut';
+import { periodAge, periodVerse } from './rules/periodStars';
 import type { Source } from './rules/types';
 
 const DECADE_BASIS: Source = { basis: '大限 method: the decade’s 命宮 falls on a natal palace, and that palace’s affairs become the decade’s focus' };
@@ -156,6 +157,26 @@ export function readDecade(c: ChartM, i: number): DecadeReading {
       sources: [DECADE_STAR_BASIS],
     });
   }
+
+  // What the 全書 says of each star when a period reaches it, then how it plays out at this age.
+  const nth = Math.floor((p.decade[0] - 1) / 10) + 1;
+  const named = <T,>(xs: (T | undefined)[]) => xs.filter((r): r is T => !!r);
+  const verses = named(stars.map((s) => periodVerse(natal, i, src, s.name, p.decadeMut)));
+  if (verses.length)
+    findings.push({
+      id: `${id}.verse`,
+      text: verses.map((v) => L(`The 全書 on ⟨${v.star}⟩ in a 10-year period: ${v.text}.`, `全書論⟨${v.star}⟩入限：${v.text}。`)).join(L(' ', '')) + (nth === 1 ? L(' The verses are written with adults in mind, so take this lightly for childhood.', '歌訣是針對成年人而寫，用於童年時僅供參考。') : ''),
+      evidence: verses.map((v) => L(`⟨${v.star}⟩ in ${natal.label(src)}`, `⟨${v.star}⟩在${natal.label(src)}`)),
+      sources: verses.flatMap((v) => v.sources),
+    });
+  const ages = named(stars.map((s) => periodAge(natal, src, s.name, nth)));
+  if (ages.length)
+    findings.push({
+      id: `${id}.age`,
+      text: ages.map((v) => L(`⟨${v.star}⟩ at ${p.decade[0]}–${p.decade[1]}: ${v.text}.`, `⟨${v.star}⟩在${p.decade[0]}–${p.decade[1]}歲：${v.text}。`)).join(L(' ', '')),
+      evidence: [L(`10-year period number ${nth}, ages ${p.decade[0]}–${p.decade[1]}`, `第${nth}個大限，${p.decade[0]}–${p.decade[1]}歲`)],
+      sources: ages[0].sources,
+    });
 
   // Support and malefics around the decade palace (natal stars).
   const sup = x.support(sfsz(i));

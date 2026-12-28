@@ -125,5 +125,7 @@ const zh: Record<string, string> = {
   "全書 卷二 安紅鸞天喜訣: 紅鸞, always opposite 天喜, favours marriage in the first half of life": "全書卷二安紅鸞天喜訣：紅鸞與天喜永遠相對，前半生利於婚姻",
   "道藏 《紫微斗數》: 三台 and 八座 are read as a pair, for standing and learning": "道藏《紫微斗數》：三台、八座成對來看，主地位和文章",
   "道藏 《紫微斗數》: 龍池 and 鳳閣 are read as a pair, for refinement and learning": "道藏《紫微斗數》：龍池、鳳閣成對來看，主文采和學識",
+  "全書 卷二 入限吉凶訣: what each star brings when a 10-year period or year reaches it": "全書卷二入限吉凶訣：大限或流年走到各星時所主之事",
+  "紫微斗數星性母本 (modern compilation), sections on how a star plays out in the first, second and later 10-year periods, paraphrased. It covers eight of the fourteen main stars": "紫微斗數星性母本（現代彙編）中各星在第一、第二及其後各大限的說明，以轉述方式呈現。它涵蓋十四主星中的八顆",
 };
 export default zh;
