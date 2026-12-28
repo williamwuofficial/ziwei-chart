@@ -1,6 +1,7 @@
 import VERSES_RAW from './fixtures/verses.txt?raw';
 import SOURCES_JSON from './fixtures/sources.json';
 import * as OpenCC from 'opencc-js';
+import { toScript } from '../src/ui/zhText';
 import T2S from '../src/i18n/t2s.json';
 import { ZH } from '../src/i18n/zh';
 import { GLOSSARY } from '../src/i18n/glossary';
@@ -159,6 +160,7 @@ describe('real charts', () => {
 });
 
 describe('Simplified display map', () => {
+  it('writes 計畫 as 计划', () => expect(toScript('計畫與規劃', 'zh-CN')).toBe('计划与规划'));
   it('covers every character in rule and glossary text (run `npm run t2s` after editing text)', () => {
     const convert = OpenCC.Converter({ from: 'tw', to: 'cn' });
     const text = JSON.stringify([ALL_PATTERNS.map((r) => [r.zh, r.text, r.sources]), STARS, Object.keys(GLOSSARY), Object.values(ZH)]);

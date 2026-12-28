@@ -17,6 +17,7 @@ import { readXiaoxian } from './xiaoxian';
 import { BRANCH_ANIMAL, CLASH_BASIS, CLASH_QUOTE, clashBranch, OWN_YEAR_BASIS, OWN_YEAR_QUOTE } from './rules/elements';
 import { L, tr } from '../i18n/lang';
 import { MUT_QUOTE, MUT_TEXT, PALACE_DOMAIN, palaceTitle } from './rules/stars';
+import { starMutSource, starMutText } from './rules/starMut';
 import type { Source } from './rules/types';
 import type { DecadeTone } from './decades';
 
@@ -130,11 +131,11 @@ export function readYear(c: ChartM, decadePalace: number, year: number): YearRea
     findings.push({
       id: `${id}.mut.${m}`,
       text: L(
-        `The year’s 化${m} falls on ⟨${star}⟩ in your natal ${d.en} palace: it ${MUT_TEXT[m](d.domain)}.`,
-        `流年化${m}落在本命${palaceTitle(c.palaces[at].name)}的⟨${star}⟩：${MUT_TEXT[m](d.domain)}。`,
+        `The year’s 化${m} falls on ⟨${star}⟩ in your natal ${d.en} palace: it ${MUT_TEXT[m](d.domain)}.${starMutText(star, m, x.brightness(at, star))}`,
+        `流年化${m}落在本命${palaceTitle(c.palaces[at].name)}的⟨${star}⟩：${MUT_TEXT[m](d.domain)}。${starMutText(star, m, x.brightness(at, star))}`,
       ),
       evidence: [L(`year stem ${stem} turns ⟨${star}⟩ into 化${m}`, `流年天干${stem}化⟨${star}⟩為化${m}`), L(`⟨${star}⟩ is in ${x.label(at)}`, `⟨${star}⟩在${x.label(at)}`)],
-      sources: [YEAR_MUT_BASIS, MUT_QUOTE[m]],
+      sources: [YEAR_MUT_BASIS, MUT_QUOTE[m], ...starMutSource(star, m)],
     });
     if (m === '忌') {
       const natalJi = x.hasMut(at, '忌');

@@ -119,5 +119,6 @@ const zh: Record<string, string> = {
   "全書 卷一, essay 論人命有無藝術者 (printed after the 女命骨髓賦): 貪狼 or 武曲 in the Life palace with 化忌 or malefics makes a fine craftsman or artist": "全書卷一「論人命有無藝術者」（列於女命骨髓賦之後）：貪狼或武曲坐命，遇化忌或煞星，是精於手藝或藝術的人",
   "全書 卷一, essay 論人命有無藝術者 (printed after the 女命骨髓賦): 武曲 with 破軍 at 巳 or 亥, or 廉貞 with 破軍 at 卯 or 酉, gives rare skill": "全書卷一「論人命有無藝術者」（列於女命骨髓賦之後）：武曲、破軍在巳或亥，或廉貞、破軍在卯或酉，手藝出眾",
   "全書 卷一: 天機, 太陰, 天同 and 天梁 meeting around the Life palace make an administrator": "全書卷一：天機、太陰、天同、天梁會於命宮四周，適合行政文職",
+  "紫微斗數星性母本 (modern compilation), notes on each star’s own transformations, paraphrased and softened. The 全書 describes the four transformations in general, not star by star": "紫微斗數星性母本（現代彙編）對各星四化的說明，以轉述方式呈現並緩和語氣。全書只總論祿、權、科、忌，沒有逐星說明",
 };
 export default zh;

@@ -12,7 +12,8 @@ export function toScript(text: string, script: Script): string {
   if (script === 'zh-TW') return text;
   let out = '';
   for (const ch of text) out += t2s[ch] ?? ch;
-  return out;
+  // The one common word a character-by-character map gets wrong: 計畫 is 计划, not 计画.
+  return out.replaceAll('计画', '计划');
 }
 
 /** UI text in the current language; the Chinese is written in Traditional and converted. */

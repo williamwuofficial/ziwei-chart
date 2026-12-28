@@ -5,6 +5,7 @@ import {
   BODY_QUOTE, BODY_TEXT, JICHONG_BASIS, MAJOR_NATURE, MAJOR_QUOTE, MINOR_BASIS, MINOR_NATURE, MINOR_QUOTE, MUT_BASIS,
   MUT_QUOTE, MUT_TEXT, PAIR_BASIS, palaceTitle, PAIR_NOTES, PAIR_QUOTE, pairKey, PALACE_DOMAIN, STAR_BASIS,
 } from './rules/stars';
+import { starMutSource, starMutText } from './rules/starMut';
 import type { PatternRule, PatternStatus, Source } from './rules/types';
 import { mingClassics, palaceClassics } from './juan2Read';
 import { palaceAdvice } from './advice';
@@ -163,11 +164,11 @@ function mutFindings(x: Ctx, i: number, idPrefix: string): Finding[] {
   const out: Finding[] = x.muts(i).map(([star, k]: [string, Mut]) => ({
     id: `${idPrefix}.mut.${k}`,
     text: L(
-      `Birth-year 化${k} on ⟨${star}⟩ ${MUT_TEXT[k](domain)}.${career && CAREER_MUT[k] ? ` ${CAREER_MUT[k]}` : ''}`,
-      `生年⟨${star}⟩化${k}，${MUT_TEXT[k](domain)}。${career && CAREER_MUT_ZH[k] ? CAREER_MUT_ZH[k] : ''}`,
+      `Birth-year 化${k} on ⟨${star}⟩ ${MUT_TEXT[k](domain)}.${starMutText(star, k, x.brightness(i, star))}${career && CAREER_MUT[k] ? ` ${CAREER_MUT[k]}` : ''}`,
+      `生年⟨${star}⟩化${k}，${MUT_TEXT[k](domain)}。${starMutText(star, k, x.brightness(i, star))}${career && CAREER_MUT_ZH[k] ? CAREER_MUT_ZH[k] : ''}`,
     ),
     evidence: [L(`⟨${star}⟩化${k} (from the ${x.c.yearStem} year stem) in ${x.label(i)}`, `⟨${star}⟩化${k}（${x.c.yearStem}年干所化）在${x.label(i)}`)],
-    sources: career && CAREER_MUT[k] ? [MUT_QUOTE[k], CAREER_BASIS] : [MUT_QUOTE[k]],
+    sources: [MUT_QUOTE[k], ...starMutSource(star, k), ...(career && CAREER_MUT[k] ? [CAREER_BASIS] : [])],
   }));
   const o = opp(i);
   const ji = x.muts(o).find(([, k]) => k === '忌');

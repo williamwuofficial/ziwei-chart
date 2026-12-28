@@ -8,10 +8,11 @@ import { GLOSSARY } from './i18n/glossary';
 import { stemMutagens } from './analysis/model';
 import { ALL_PATTERNS } from './analysis/rules/patterns';
 import { MAJOR_NATURE, MAJOR_ORDER, MAJOR_QUOTE, MINOR_NATURE, MINOR_QUOTE, MUT_QUOTE, MUT_TEXT, PALACE_DOMAIN } from './analysis/rules/stars';
+import { STAR_MUT, STAR_MUT_BASIS } from './analysis/rules/starMut';
 import type { PatternRule, Source } from './analysis/rules/types';
 import { BRANCH_ANIMAL, BRANCH_ORDER, clashBranch, ELEMENT_COLOUR, ELEMENT_EN, JU_ELEMENT, STAR_ELEMENT, type Element } from './analysis/rules/elements';
 import { gloss, rich, ui } from './ui/zhText';
-import { isZh, tr } from './i18n/lang';
+import { isZh, L, tr } from './i18n/lang';
 import { setupScriptToggle } from './ui/pageScript';
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
@@ -180,6 +181,26 @@ function transformations(script: Script): HTMLElement[] {
   const wrap = h('div', 'table-wrap');
   wrap.append(table);
 
+  // Each star's own version of each transformation, folded: a reference, not required reading.
+  const byStar = h('details', 'learn-pattern');
+  byStar.append(h('summary', undefined, ui('What each star’s transformation means', '各星四化的含意')));
+  const dl = h('dl', 'learn-bright');
+  for (const [star, ms] of Object.entries(STAR_MUT))
+    for (const m of ['祿', '權', '科', '忌'] as const) {
+      const e = ms[m];
+      if (!e) continue;
+      const dt = h('dt');
+      dt.append(rich(`${star}化${m}`, script));
+      const dd = h('dd');
+      // On a chart the text says "here"; as a reference it names the condition.
+      const general = (t: string) => t.replace('Placed well here', 'Where the star is bright').replace('Placed weakly here', 'Where the star is weak').replace('此處廟旺', '廟旺時').replace('此處落陷', '落陷時');
+      const t = L(...e.text);
+      const extra = [e.bright, e.weak].filter((v) => !!v).map((v) => general(L(...v)));
+      dd.append(rich([t.charAt(0).toUpperCase() + t.slice(1), ...extra].join(L(' ', '')), script));
+      dl.append(dt, dd);
+    }
+  byStar.append(dl, para(ui(`Source: ${STAR_MUT_BASIS.basis}.`, `出處：${tr(STAR_MUT_BASIS.basis)}。`), script, 'source'));
+
   const note = h('p', 'hint');
   note.append(
     rich(
@@ -206,6 +227,7 @@ function transformations(script: Script): HTMLElement[] {
     h('h3', 'learn-sub', ui('Which stars each stem transforms', '各天干所化之星')),
     wrap,
     note,
+    byStar,
   ];
 }
 

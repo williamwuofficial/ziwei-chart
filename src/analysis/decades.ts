@@ -12,6 +12,7 @@ import { Ctx, opp, sfsz } from './predicates';
 import { decadeAdvice } from './advice';
 import { L, tr } from '../i18n/lang';
 import { MAJOR_NATURE, MUT_TEXT, PALACE_DOMAIN, palaceTitle } from './rules/stars';
+import { starMutSource, starMutText } from './rules/starMut';
 import type { Source } from './rules/types';
 
 const DECADE_BASIS: Source = { basis: '大限 method: the decade’s 命宮 falls on a natal palace, and that palace’s affairs become the decade’s focus' };
@@ -176,11 +177,11 @@ export function readDecade(c: ChartM, i: number): DecadeReading {
         findings.push({
           id: `${id}.mut.${m}`,
           text: L(
-            `This decade’s 化${m} falls on ⟨${star}⟩ in your natal ${domain.en} palace: it ${MUT_TEXT[m](domain.domain)}.`,
-            `大限化${m}落在本命${palaceTitle(c.palaces[at].name)}的⟨${star}⟩：${MUT_TEXT[m](domain.domain)}。`,
+            `This decade’s 化${m} falls on ⟨${star}⟩ in your natal ${domain.en} palace: it ${MUT_TEXT[m](domain.domain)}.${starMutText(star, m, natal.brightness(at, star))}`,
+            `大限化${m}落在本命${palaceTitle(c.palaces[at].name)}的⟨${star}⟩：${MUT_TEXT[m](domain.domain)}。${starMutText(star, m, natal.brightness(at, star))}`,
           ),
           evidence: [L(`decade stem ${p.stem} turns ⟨${star}⟩ into 化${m}`, `大限宮干${p.stem}化⟨${star}⟩為化${m}`), L(`⟨${star}⟩ is in ${natal.label(at)}`, `⟨${star}⟩在${natal.label(at)}`)],
-          sources: [m === '祿' ? DECADE_LU_SRC : DECADE_JI_SRC],
+          sources: [m === '祿' ? DECADE_LU_SRC : DECADE_JI_SRC, ...starMutSource(star, m)],
         });
         if (keyPalaces.includes(at)) add(m === '祿' ? 1 : -1, L(`decade 化${m} lands in the decade’s 三方四正 (${natal.label(at)})`, `大限化${m}落在大限三方四正（${natal.label(at)}）`));
       }
