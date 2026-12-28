@@ -72,6 +72,7 @@ describe('analysis in Chinese', () => {
       const c = toModel(buildChart(date, t, g(k), DEFAULT_SETTINGS), g(k), t);
       const a = analyse(c);
       check(a.career.finding);
+      for (const p of a.palaces) for (const s of [...(p.misc?.items.map((m) => m.text) ?? []), ...(p.misc?.sources.map((v) => tr(v.basis)) ?? [])]) for (const w of english(s)) leftovers.set(w, s);
       for (const f of a.career.fits) for (const r of f.reasons) for (const w of english(r)) leftovers.set(w, r);
       [...a.overview, ...a.patterns, ...a.palaces.flatMap((p) => p.findings)].forEach(check);
       const decades = readDecades(c);

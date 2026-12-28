@@ -4,6 +4,7 @@ import type { Analysis, Finding, PalaceCard, PatternFinding } from '../analysis/
 import type { PatternStatus, Source } from '../analysis/rules/types';
 import type { Script } from '../engine/chart';
 import { isZh, join, tr } from '../i18n/lang';
+import type { MiscNote } from '../analysis/rules/miscStars';
 import { fieldName, type CareerReading, type FitLevel } from '../analysis/career';
 import { rich, tip, toScript, ui } from './zhText';
 
@@ -111,6 +112,30 @@ function patternCard(f: PatternFinding, script: Script, onShow: (palaces: number
   return card;
 }
 
+/** The miscellaneous stars of a palace, folded: a line each, then where the readings come from. */
+function miscBlock(m: MiscNote, script: Script): HTMLElement {
+  const d = h('details', 'misc-stars');
+  const sum = h('summary');
+  sum.append(ui('Smaller stars (雜曜)', '雜曜'), ' ');
+  const names = h('span', 'misc-names');
+  names.append(rich(m.items.flatMap((x) => x.stars).map((s) => `⟨${s}⟩`).join(' '), script));
+  sum.append(names);
+  const ul = h('ul');
+  for (const x of m.items) {
+    const li = h('li');
+    li.append(rich(`${x.stars.map((s) => `⟨${s}⟩`).join(ui(' and ', '、'))}${ui(': ', '：')}${x.text}${ui('.', '。')}`, script));
+    ul.append(li);
+  }
+  d.append(sum, h('p', 'hint', ui('Small touches that colour the palace. They don’t change its rating.', '為本宮添些色彩的小星，不影響評級。')), ul);
+  for (const s of m.sources) {
+    if (s.verse) d.append(verseLine(s, script));
+    const p = h('p', 'source');
+    p.append(rich(ui(`Basis: ${s.basis}.`, `根據：${tr(s.basis)}。`), script));
+    d.append(p);
+  }
+  return d;
+}
+
 function palaceCard(c: PalaceCard, script: Script, onShow: (palaces: number[]) => void): HTMLElement {
   const d = h('details', 'palace-card');
   const s = h('summary');
@@ -126,6 +151,7 @@ function palaceCard(c: PalaceCard, script: Script, onShow: (palaces: number[]) =
   d.append(h('p', 'domain', ui(`Governs ${c.domain}.`, `主管${c.domain}。`)));
   if (!c.findings.length) d.append(h('p', 'hint', ui('No main stars, notable minor stars or transformations here.', '此宮沒有主星、重要的輔星或四化。')));
   for (const f of c.findings) d.append(finding(f, script));
+  if (c.misc) d.append(miscBlock(c.misc, script));
   const show = h('button', 'link show-on-chart', ui('Show on chart', '在命盤上顯示'));
   show.type = 'button';
   show.addEventListener('click', () => onShow([c.index]));

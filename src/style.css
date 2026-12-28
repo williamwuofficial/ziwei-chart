@@ -445,3 +445,10 @@ details.pattern-group > summary.group { font-size: 0.95rem; color: var(--muted);
   .fit { grid-template-columns: 1fr auto; }
   .fit .track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Miscellaneous stars (雜曜) in a palace card */
+.misc-stars { margin: 10px 0; }
+.misc-stars > summary { cursor: pointer; font-size: 0.9rem; color: var(--muted); }
+.misc-names { margin-left: 4px; }
+.misc-stars ul { margin: 6px 0; padding-left: 20px; font-size: 0.92rem; }
+.misc-stars li { margin: 4px 0; }

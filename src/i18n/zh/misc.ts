@@ -120,5 +120,10 @@ const zh: Record<string, string> = {
   "全書 卷一, essay 論人命有無藝術者 (printed after the 女命骨髓賦): 武曲 with 破軍 at 巳 or 亥, or 廉貞 with 破軍 at 卯 or 酉, gives rare skill": "全書卷一「論人命有無藝術者」（列於女命骨髓賦之後）：武曲、破軍在巳或亥，或廉貞、破軍在卯或酉，手藝出眾",
   "全書 卷一: 天機, 太陰, 天同 and 天梁 meeting around the Life palace make an administrator": "全書卷一：天機、太陰、天同、天梁會於命宮四周，適合行政文職",
   "紫微斗數星性母本 (modern compilation), notes on each star’s own transformations, paraphrased and softened. The 全書 describes the four transformations in general, not star by star": "紫微斗數星性母本（現代彙編）對各星四化的說明，以轉述方式呈現並緩和語氣。全書只總論祿、權、科、忌，沒有逐星說明",
+  "紫微斗數星性母本 (modern compilation), entries for the miscellaneous stars, paraphrased and softened. The 全書 says where most of them go but not what they mean": "紫微斗數星性母本（現代彙編）的雜曜條目，以轉述方式呈現並緩和語氣。全書說明了大多數雜曜的安法，但沒有說明含意",
+  "全書 卷一: 天刑 isn’t always unlucky; at 寅, 卯, 酉 and 戌 it brings authority": "全書卷一：天刑未必不吉；在寅、卯、酉、戌主權威",
+  "全書 卷二 安紅鸞天喜訣: 紅鸞, always opposite 天喜, favours marriage in the first half of life": "全書卷二安紅鸞天喜訣：紅鸞與天喜永遠相對，前半生利於婚姻",
+  "道藏 《紫微斗數》: 三台 and 八座 are read as a pair, for standing and learning": "道藏《紫微斗數》：三台、八座成對來看，主地位和文章",
+  "道藏 《紫微斗數》: 龍池 and 鳳閣 are read as a pair, for refinement and learning": "道藏《紫微斗數》：龍池、鳳閣成對來看，主文采和學識",
 };
 export default zh;

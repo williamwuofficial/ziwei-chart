@@ -8,6 +8,7 @@ import { GLOSSARY } from './i18n/glossary';
 import { stemMutagens } from './analysis/model';
 import { ALL_PATTERNS } from './analysis/rules/patterns';
 import { MAJOR_NATURE, MAJOR_ORDER, MAJOR_QUOTE, MINOR_NATURE, MINOR_QUOTE, MUT_QUOTE, MUT_TEXT, PALACE_DOMAIN } from './analysis/rules/stars';
+import { MISC, MISC_BASIS } from './analysis/rules/miscStars';
 import { STAR_MUT, STAR_MUT_BASIS } from './analysis/rules/starMut';
 import type { PatternRule, Source } from './analysis/rules/types';
 import { BRANCH_ANIMAL, BRANCH_ORDER, clashBranch, ELEMENT_COLOUR, ELEMENT_EN, JU_ELEMENT, STAR_ELEMENT, type Element } from './analysis/rules/elements';
@@ -136,6 +137,22 @@ function minorStars(script: Script): HTMLElement[] {
     }
     out.push(list);
   }
+
+  // The miscellaneous stars, folded: a line each.
+  const misc = h('details', 'learn-pattern');
+  misc.append(h('summary', undefined, ui('Miscellaneous stars (雜曜)', '雜曜')));
+  misc.append(para(ui('Small touches that colour a palace without deciding it. The app explains the ones in each palace under Palaces. 天傷 and 天使 always fall in the same two palaces and 天月 is a sickness star, so those three are left out.', '為宮位添些色彩而不決定吉凶的小星。各宮所見的雜曜在「十二宮」中說明。天傷、天使永遠落在固定兩宮，天月是病星，這三顆不作解讀。'), script, 'hint'));
+  const dl = h('dl', 'learn-bright');
+  for (const [star, m] of Object.entries(MISC)) {
+    const dt = h('dt');
+    dt.append(rich(star, script));
+    const dd = h('dd');
+    const t = star === '陰煞' ? L('someone working against you quietly, but only beside a malefic star', '暗中作對的人，但要與煞星同宮才有作用') : L(...m.text);
+    dd.append(rich(t.charAt(0).toUpperCase() + t.slice(1) + L('.', '。'), script));
+    dl.append(dt, dd);
+  }
+  misc.append(dl, para(ui(`Source: ${MISC_BASIS.basis}.`, `出處：${tr(MISC_BASIS.basis)}。`), script, 'source'));
+  out.push(misc);
   return out;
 }
 

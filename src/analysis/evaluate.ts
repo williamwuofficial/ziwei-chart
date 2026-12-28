@@ -6,6 +6,7 @@ import {
   MUT_QUOTE, MUT_TEXT, PAIR_BASIS, palaceTitle, PAIR_NOTES, PAIR_QUOTE, pairKey, PALACE_DOMAIN, STAR_BASIS,
 } from './rules/stars';
 import { starMutSource, starMutText } from './rules/starMut';
+import { miscNote, type MiscNote } from './rules/miscStars';
 import type { PatternRule, PatternStatus, Source } from './rules/types';
 import { mingClassics, palaceClassics } from './juan2Read';
 import { palaceAdvice } from './advice';
@@ -37,6 +38,8 @@ export interface PalaceCard {
   domain: string;
   tone: 'supported' | 'mixed' | 'pressured' | 'neutral';
   findings: Finding[];
+  /** Notes on the miscellaneous stars here; background colour, not part of the tone. */
+  misc?: MiscNote;
 }
 
 export interface Analysis {
@@ -390,6 +393,7 @@ export function analyse(c: ChartM): Analysis {
       en: d.en,
       domain: tr(d.domain),
       tone: t,
+      misc: miscNote(x, p.index),
       // The Life palace's main stars are already read in the overview.
       findings: [
         ...(p.index === x.ming ? [] : starFindings(x, p.index, id)),
